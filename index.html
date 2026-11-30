@@ -1,0 +1,3766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOCHA HOUSE — Artisanal Coffee & Cozy Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+/* ==================== THEME VARIABLES ==================== */
+:root {
+  --bg: #faf7f2;
+  --bg-subtle: #f2ece1;
+  --surface: #ffffff;
+  --surface-trans: rgba(255, 255, 255, 0.88);
+  --ink: #221e1a;
+  --ink-secondary: #585249;
+  --muted: #7f786d;
+  --line: #e6dfd3;
+  --line-strong: #cdbeaa;
+  
+  --green: #254232;
+  --green-light: #345843;
+  --green-soft: #eaf1ec;
+  --gold: #c38647;
+  --gold-light: #e5a767;
+  --gold-soft: #fbf2e6;
+  --rose: #e88674;
+  --rose-soft: #fcefe9;
+  
+  --shadow-sm: 0 4px 14px rgba(45, 34, 20, 0.05);
+  --shadow-md: 0 12px 32px rgba(45, 34, 20, 0.08);
+  --shadow-lg: 0 24px 58px rgba(45, 34, 20, 0.12);
+  --shadow-float: 0 20px 40px rgba(37, 66, 50, 0.18);
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #141210;
+  --bg-subtle: #1c1916;
+  --surface: #211d19;
+  --surface-trans: rgba(33, 29, 25, 0.9);
+  --ink: #f5f0e9;
+  --ink-secondary: #c7beaf;
+  --muted: #968c7e;
+  --line: #2f2a24;
+  --line-strong: #453e34;
+  
+  --green: #447155;
+  --green-light: #578a6c;
+  --green-soft: #1e2e24;
+  --gold: #d79c5f;
+  --gold-light: #ebb176;
+  --gold-soft: #2b2216;
+  --rose: #f09584;
+  --rose-soft: #2c1a17;
+  
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 58px rgba(0, 0, 0, 0.6);
+}
+
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+  width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  width: 100%;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==================== SCROLL PROGRESS & UTILS ==================== */
+#progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--green), var(--gold-light));
+  width: 0%;
+  z-index: 999;
+  transition: width 0.1s ease-out;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-scale.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==================== ANNOUNCEMENT BAR ==================== */
+.announcement {
+  background: var(--green);
+  color: #fbf5ea;
+  font-size: 0.78rem;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+  padding: 8px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.announcement span.badge {
+  background: var(--gold);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.announcement a {
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ==================== NAVIGATION ==================== */
+.nav {
+  height: 80px;
+  padding: 0 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-trans);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: var(--transition);
+}
+.nav.scrolled {
+  height: 70px;
+  box-shadow: var(--shadow-sm);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+.logo span {
+  color: var(--gold);
+}
+.logo-icon {
+  display: inline-block;
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(6deg); }
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.navlinks a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.25s ease;
+}
+.navlinks a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.navlinks a:hover {
+  color: var(--ink);
+}
+.navlinks a:hover::after, .navlinks a.active::after {
+  width: 100%;
+}
+
+.navright {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Icon Buttons & Primaries */
+.iconbtn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink);
+  transition: var(--transition);
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+.iconbtn:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.iconbtn .badge-pill {
+  background: var(--green);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.iconbtn .badge-pill.bump {
+  transform: scale(1.4);
+}
+
+.primary-btn {
+  background: var(--green);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.primary-btn:hover {
+  background: var(--green-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+  color: #fff;
+}
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+.outline-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  padding: 11px 22px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+.outline-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+}
+
+/* Sound & Theme Toggles */
+.utility-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+.utility-btn:hover {
+  transform: translateY(-2px) rotate(8deg);
+  border-color: var(--gold);
+}
+.utility-btn.active {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Mobile Toggle Hamburger */
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 8px;
+}
+.mobile-toggle span {
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.mobile-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Navigation Overlay */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 40px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-20px);
+  transition: var(--transition);
+}
+.mobile-drawer.open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.mobile-drawer a {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.mobile-drawer a:hover {
+  color: var(--gold);
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 60px 5vw 80px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+}
+
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  animation: pulse-green 2s infinite;
+}
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
+  50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+}
+
+.eyebrow {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  color: var(--gold);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+  line-height: 1.05;
+  letter-spacing: -1.8px;
+  margin: 16px 0 22px;
+  color: var(--ink);
+}
+.hero h1 i {
+  color: var(--green);
+  font-style: italic;
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+}
+.hero h1 i::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--gold-soft);
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 480px;
+  font-size: 1.05rem;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.mini-proof {
+  display: flex;
+  gap: 24px;
+  margin-top: 42px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.mini-proof span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mini-proof b {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* Hero Visual & 3D Interactive Card */
+.hero-visual-wrapper {
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+}
+.hero-visual {
+  height: 540px;
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+}
+.hero-main {
+  width: 82%;
+  height: 100%;
+  margin-left: auto;
+  border-radius: 200px 200px 28px 28px;
+  object-fit: cover;
+  box-shadow: var(--shadow-lg);
+  border: 4px solid var(--surface);
+}
+
+.hero-float {
+  position: absolute;
+  width: 48%;
+  height: 240px;
+  object-fit: cover;
+  left: 0;
+  bottom: 24px;
+  border: 8px solid var(--bg);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-visual:hover .hero-float {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* Steam Animation on Hero */
+.steam-container {
+  position: absolute;
+  left: 20%;
+  bottom: 250px;
+  width: 60px;
+  height: 100px;
+  pointer-events: none;
+  z-index: 5;
+}
+.steam {
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 50px;
+  background: linear-gradient(to top, rgba(255,255,255,0.7), rgba(255,255,255,0));
+  border-radius: 50%;
+  filter: blur(5px);
+  animation: steam-rise 3s infinite ease-in;
+}
+.steam:nth-child(1) { left: 10px; animation-delay: 0s; }
+.steam:nth-child(2) { left: 25px; animation-delay: 1.2s; height: 60px; }
+.steam:nth-child(3) { left: 40px; animation-delay: 2.1s; }
+@keyframes steam-rise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  30% { opacity: 0.6; }
+  100% { transform: translateY(-70px) scaleX(2.5); opacity: 0; }
+}
+
+.floating-badge {
+  position: absolute;
+  right: -10px;
+  top: 40px;
+  background: var(--surface);
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: float-slow 4s infinite ease-in-out;
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ==================== TASTE FINDER / INTERACTIVE BREW QUIZ ==================== */
+.flavor-finder {
+  background: linear-gradient(135deg, var(--green), #16271e);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  margin: 30px auto;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  overflow: hidden;
+}
+.flavor-finder::before {
+  content: '☕';
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  font-size: 11rem;
+  opacity: 0.05;
+  pointer-events: none;
+}
+.flavor-finder-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+.flavor-finder-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  margin-bottom: 8px;
+}
+.flavor-finder-header p {
+  color: #c9ded0;
+  font-size: 0.95rem;
+}
+.mood-selector {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.mood-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+.mood-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+.mood-btn.active {
+  background: var(--gold);
+  border-color: var(--gold-light);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(195, 134, 71, 0.4);
+}
+
+.recommendation-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-md);
+  padding: 22px 28px;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-lg);
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.recommendation-img {
+  width: 75px;
+  height: 75px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.rec-content {
+  flex: 1;
+}
+.rec-content h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+.rec-content p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ==================== SPECIAL CARDS STRIP ==================== */
+.section {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 70px 5vw;
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  letter-spacing: -0.8px;
+  margin-top: 6px;
+  color: var(--ink);
+}
+.section-title p {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 500px;
+  margin-top: 6px;
+}
+
+.special-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.special-card {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.special-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.special-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.special-card:hover img {
+  transform: scale(1.08);
+}
+.special-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.1) 20%, rgba(16, 24, 18, 0.88) 100%);
+  transition: opacity 0.3s ease;
+}
+.special-card:hover::after {
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0) 10%, rgba(16, 24, 18, 0.95) 100%);
+}
+.special-content {
+  position: absolute;
+  z-index: 2;
+  bottom: 22px;
+  left: 24px;
+  right: 24px;
+}
+.special-content b {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  display: block;
+  margin-bottom: 4px;
+}
+.special-content small {
+  color: #f1e9dc;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.special-tag {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+/* ==================== MENU SECTION ==================== */
+.menu-section {
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.menu-toolbar {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 30px 0 24px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.filters-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.filters-scroll::-webkit-scrollbar {
+  display: none;
+}
+.filter-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+  background: var(--gold-soft);
+}
+.filter-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 66, 50, 0.25);
+}
+
+.search-wrap {
+  position: relative;
+  min-width: 260px;
+  flex-grow: 1;
+  max-width: 360px;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  font-size: 0.95rem;
+}
+.search-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 10px 16px 10px 38px;
+  background: var(--bg);
+  outline: none;
+  font-size: 0.88rem;
+  color: var(--ink);
+  transition: var(--transition);
+}
+.search-input:focus {
+  border-color: var(--green);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(37, 66, 50, 0.12);
+}
+
+.sort-select {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
+  background: var(--bg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  outline: none;
+  cursor: pointer;
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.product-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--line-strong);
+}
+
+.product-photo-wrap {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: #ebe5db;
+}
+.product-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card:hover .product-photo-wrap img {
+  transform: scale(1.08);
+}
+
+.badge-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: var(--surface-trans);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.wishlist-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: var(--surface-trans);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--muted);
+  transition: var(--transition);
+}
+.wishlist-btn:hover {
+  transform: scale(1.15);
+  color: var(--rose);
+}
+.wishlist-btn.liked {
+  color: var(--rose);
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  animation: heart-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.product-info {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.product-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.product-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.product-price {
+  font-weight: 800;
+  color: var(--green);
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+.product-desc {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+  flex-grow: 1;
+  margin-bottom: 16px;
+}
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+}
+.rating-pill {
+  font-size: 0.78rem;
+  color: var(--gold);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rating-pill span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.add-btn {
+  background: var(--green-soft);
+  color: var(--green);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.add-btn:hover {
+  background: var(--green);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 66, 50, 0.2);
+}
+.add-btn:active {
+  transform: scale(0.96);
+}
+
+/* Flying particle micro-animation on Add */
+.fly-bean {
+  position: fixed;
+  z-index: 9999;
+  font-size: 20px;
+  pointer-events: none;
+  transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* ==================== STORY SECTION ==================== */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 60px;
+  align-items: center;
+}
+.story-images {
+  height: 480px;
+  position: relative;
+}
+.story-img-main {
+  width: 78%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.story-img-sub {
+  position: absolute;
+  width: 48%;
+  height: 240px;
+  object-fit: cover;
+  right: 0;
+  bottom: -20px;
+  border: 8px solid var(--bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.4s ease;
+}
+.story-images:hover .story-img-sub {
+  transform: translateY(-6px);
+}
+.story-copy h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.12;
+  margin: 14px 0 20px;
+  color: var(--ink);
+}
+.story-copy p {
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 0.98rem;
+  margin-bottom: 14px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0 32px;
+}
+.feature-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  transition: var(--transition);
+}
+.feature-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+.feature-box b {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.feature-box span {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ==================== GALLERY WITH LIGHTBOX ==================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr;
+  grid-template-rows: 200px 200px;
+  gap: 14px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+.gallery-item:first-child {
+  grid-row: span 2;
+}
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(32, 47, 39, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 1.4rem;
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.92);
+  z-index: 200;
+  display: none;
+  place-items: center;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+}
+.lightbox.open {
+  display: grid;
+  animation: fade-in 0.3s ease;
+}
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 40px rgba(0,0,0,0.8);
+}
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  background: rgba(255,255,255,0.15);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.3);
+  transform: rotate(90deg);
+}
+
+/* ==================== REVIEWS SECTION ==================== */
+.review-section {
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 80px 5vw;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.review-card {
+  background: var(--surface);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--line-strong);
+}
+.review-stars {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+.review-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 18px;
+  font-style: italic;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.author-info b {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.author-info small {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+/* ==================== VISIT & LOCATION ==================== */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+.visit-card {
+  background: var(--green);
+  color: #fff;
+  padding: 44px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  overflow: hidden;
+}
+.visit-card::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(195, 134, 71, 0.25), transparent 70%);
+  pointer-events: none;
+}
+.visit-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 3.8vw, 3rem);
+  margin: 12px 0 14px;
+}
+.visit-card p {
+  color: #dce7e0;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.visit-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.visit-line {
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f1f6f3;
+}
+.visit-line-icon {
+  font-size: 1.1rem;
+}
+.mapbox {
+  min-height: 400px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #e3e8df;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+}
+.mapbox iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border: 0;
+  filter: contrast(1.02);
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  background: #17241e;
+  color: #f6f1e8;
+  padding: 60px 6vw 90px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  border-top: 1px solid #283a31;
+}
+.footer p {
+  font-size: 0.88rem;
+  color: #b5c2b7;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+.footer h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: #fbf5ea;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  color: #b5c2b7;
+  font-size: 0.86rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover {
+  color: var(--gold-light);
+  transform: translateX(3px);
+  display: inline-block;
+}
+.newsletter-form {
+  display: flex;
+  margin-top: 14px;
+}
+.newsletter-form input {
+  padding: 10px 14px;
+  background: #23342b;
+  border: 1px solid #364c40;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  color: #fff;
+  font-size: 0.82rem;
+  outline: none;
+  width: 100%;
+}
+.newsletter-form button {
+  background: var(--gold);
+  color: #fff;
+  padding: 0 16px;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: background 0.2s;
+}
+.newsletter-form button:hover {
+  background: var(--gold-light);
+}
+
+/* ==================== CART DRAWER ==================== */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.cart-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cart-panel {
+  position: fixed;
+  right: -460px;
+  top: 0;
+  width: min(440px, 100%);
+  height: 100vh;
+  background: var(--surface);
+  z-index: 160;
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.2);
+  transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.cart-panel.open {
+  right: 0;
+}
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.cart-head h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--ink);
+}
+.close-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--ink);
+  transition: var(--transition);
+}
+.close-btn:hover {
+  transform: rotate(90deg);
+  background: var(--bg-subtle);
+}
+
+.cart-order-type {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+}
+.order-type-btn {
+  flex: 1;
+  padding: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  color: var(--ink-secondary);
+  transition: var(--transition);
+}
+.order-type-btn.active {
+  background: var(--surface);
+  color: var(--green);
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-items {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.cart-item-info b {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.cart-item-info small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  display: block;
+}
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.qty-control button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: var(--transition);
+}
+.qty-control button:hover {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.promo-box {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+.promo-box input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  background: var(--bg);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  outline: none;
+}
+.promo-box button {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cart-total-box {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+.cart-total-row.grand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+
+/* ==================== RESERVATION MODAL ==================== */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 20, 16, 0.7);
+  backdrop-filter: blur(6px);
+  z-index: 180;
+  place-items: center;
+  padding: 20px;
+}
+.modal-bg.open {
+  display: grid;
+  animation: fade-in 0.3s ease;
+}
+.modal-card {
+  width: min(520px, 100%);
+  background: var(--surface);
+  padding: 34px;
+  border-radius: var(--radius-lg);
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  animation: scale-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes scale-up {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.modal-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--ink);
+}
+.field-group {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.field-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.field-group input, .field-group select, .field-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field-group input:focus, .field-group select:focus, .field-group textarea:focus {
+  border-color: var(--green);
+  background: var(--surface);
+}
+
+.table-area-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+.table-pill {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg);
+  transition: var(--transition);
+}
+.table-pill.active {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* ==================== OWNER STUDIO DASHBOARD ==================== */
+.owner-view {
+  display: none;
+  padding: 40px 6vw 80px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.owner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.owner-top h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+.dashcards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+.dashcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.dashcard small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.dashcard b {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--green);
+  margin: 6px 0 4px;
+}
+.dashgrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+.dashpanel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.dashpanel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+.dashrow {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+}
+
+/* ==================== TOAST & BACK TO TOP ==================== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  background: var(--green);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  z-index: 9999;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toast.show {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+  transition: var(--transition);
+}
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: scale(1);
+}
+.back-to-top:hover {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+  transform: translateY(-4px);
+}
+
+/* Mobile Bottom Navigation Dock */
+.mobile-bottom-dock {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(60px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-trans);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--line);
+  z-index: 89;
+  padding: 0 16px env(safe-area-inset-bottom, 0px);
+  justify-content: space-around;
+  align-items: center;
+}
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  gap: 3px;
+  transition: color 0.2s;
+  position: relative;
+  touch-action: manipulation;
+}
+.dock-item.active, .dock-item:hover {
+  color: var(--green);
+}
+.dock-item-icon {
+  font-size: 1.25rem;
+}
+
+/* ==================== PIXEL-PERFECT RESPONSIVE DESIGN ==================== */
+
+/* 1. Large Monitors & Ultra-Wide (>1400px) */
+@media (min-width: 1400px) {
+  .hero {
+    max-width: 1360px;
+    padding: 75px 4vw 95px;
+    gap: 65px;
+  }
+  .section {
+    max-width: 1360px;
+    padding: 85px 4vw;
+  }
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+/* 2. Compact Laptops & Landscape Tablets (960px - 1199px) */
+@media (max-width: 1199px) and (min-width: 901px) {
+  .hero {
+    gap: 36px;
+    padding: 50px 4vw 70px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+  }
+  .hero-visual {
+    max-width: 440px;
+    height: 460px;
+  }
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .story-grid {
+    gap: 40px;
+  }
+  .footer {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+/* 3. Tablets & Phablets (700px - 900px) */
+@media (max-width: 900px) {
+  .navlinks {
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+  .nav {
+    height: 72px;
+    padding: 0 max(4vw, 20px);
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 40px;
+    padding: 44px 5vw 64px;
+  }
+  .hero p {
+    max-width: 600px;
+  }
+  .hero-visual-wrapper {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+  .hero-visual {
+    height: clamp(360px, 50vw, 440px);
+  }
+  .special-strip {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .story-images {
+    height: clamp(300px, 45vw, 400px);
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 170px 170px;
+  }
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .visit-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .dashcards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashgrid {
+    grid-template-columns: 1fr;
+  }
+  .mobile-bottom-dock {
+    display: flex;
+  }
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  .back-to-top {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    right: 18px;
+  }
+}
+
+/* 4. Large Mobile Phones & Small Tablets (500px - 699px) */
+@media (max-width: 699px) and (min-width: 501px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5. Mobile Phones (≤ 640px) */
+@media (max-width: 640px) {
+  .nav {
+    padding: 0 16px;
+    height: 66px;
+  }
+  .logo {
+    font-size: 1.35rem;
+  }
+  .hero {
+    padding: 28px 18px 48px;
+    gap: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 9vw, 3.2rem);
+    letter-spacing: -1.2px;
+    margin: 12px 0 16px;
+  }
+  .hero p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+  .hero-visual {
+    height: clamp(290px, 80vw, 360px);
+  }
+  .hero-main {
+    width: 86%;
+    border-radius: 120px 120px 20px 20px;
+  }
+  .hero-float {
+    width: 54%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    bottom: 10px;
+    border-width: 6px;
+    border-radius: 16px;
+  }
+  .floating-badge {
+    top: 14px;
+    right: 0;
+    padding: 9px 13px;
+    font-size: 0.8rem;
+  }
+  .menu-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+  .search-wrap {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .sort-select {
+    width: 100%;
+  }
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .product-photo-wrap {
+    aspect-ratio: 16 / 10;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .flavor-finder {
+    padding: 28px 18px;
+  }
+  .mood-selector {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mood-selector::-webkit-scrollbar {
+    display: none;
+  }
+  .mood-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .recommendation-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px;
+    gap: 14px;
+  }
+  .recommendation-img {
+    width: 80px;
+    height: 80px;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 140px 140px;
+    gap: 10px;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .visit-card {
+    padding: 28px 20px;
+  }
+  .mapbox {
+    min-height: 280px;
+  }
+  .footer {
+    grid-template-columns: 1fr;
+    padding: 44px 18px calc(76px + env(safe-area-inset-bottom, 0px));
+    gap: 28px;
+  }
+  .navright .outline-btn {
+    display: none;
+  }
+  .dashcards {
+    grid-template-columns: 1fr;
+  }
+  .table-area-pills {
+    grid-template-columns: 1fr;
+  }
+  .cart-panel {
+    width: 100%;
+    padding: 22px 18px;
+  }
+  .modal-card {
+    padding: 24px 18px;
+    width: calc(100vw - 28px);
+    max-height: 88vh;
+  }
+}
+
+/* 6. Compact / Mini Mobile Phones (≤ 380px) */
+@media (max-width: 380px) {
+  .announcement {
+    font-size: 0.72rem;
+    padding: 7px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .logo {
+    font-size: 1.25rem;
+  }
+  .hero h1 {
+    font-size: 2.15rem;
+  }
+  .hero-visual {
+    height: 270px;
+  }
+  .hero-main {
+    border-radius: 90px 90px 16px 16px;
+  }
+  .hero-float {
+    border-width: 4px;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-ctas .primary-btn, .hero-ctas .outline-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .floating-badge {
+    font-size: 0.72rem;
+    padding: 6px 10px;
+  }
+  .cart-item {
+    gap: 8px;
+  }
+  .cart-item-info b {
+    font-size: 0.85rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Interactive Top Scroll Indicator -->
+<div id="progressBar"></div>
+
+<!-- Announcement Ribbon with animated offer -->
+<div class="announcement">
+  <span class="badge">Celebration</span>
+  <span>☕ Warm your soul with our seasonal Cinnamon Cardamom Flat White</span>
+  <a onclick="quickAddSpecial()">Try it now →</a>
+</div>
+
+<!-- Main Sticky Navigation -->
+<header class="nav" id="mainNav">
+  <a href="#home" class="logo">
+    <span class="logo-icon">☕</span> MOCHA<span>.</span>HOUSE
+  </a>
+  
+  <nav class="navlinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#flavor-finder">Taste Quiz</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#story">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit Us</a>
+  </nav>
+
+  <div class="navright">
+    <!-- Ambient Sound Button -->
+    <button class="utility-btn" id="ambientToggle" onclick="toggleAmbience()" title="Play Coffee Shop Ambience (Rain & Espresso Sizzle)">
+      ☕
+    </button>
+    <!-- Theme Toggle Button -->
+    <button class="utility-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark / Light Theme">
+      🌙
+    </button>
+    
+    <button class="outline-btn" onclick="openBooking()">
+      <span>🗓</span> Book Table
+    </button>
+    
+    <button class="iconbtn" onclick="toggleCart()">
+      <span>🛍</span>
+      <span>Bag</span>
+      <span class="badge-pill" id="cartCount">0</span>
+    </button>
+    
+    <button class="primary-btn" onclick="showOwner()" style="padding:10px 18px;font-size:0.84rem;">
+      Studio ↗
+    </button>
+
+    <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#home" onclick="toggleMobileMenu()">Home</a>
+  <a href="#flavor-finder" onclick="toggleMobileMenu()">Taste Finder</a>
+  <a href="#menu" onclick="toggleMobileMenu()">Explore Menu</a>
+  <a href="#story" onclick="toggleMobileMenu()">Our Story</a>
+  <a href="#gallery" onclick="toggleMobileMenu()">Gallery</a>
+  <a href="#visit" onclick="toggleMobileMenu()">Visit & Hours</a>
+  <button class="primary-btn" style="width:100%;max-width:260px;" onclick="openBooking();toggleMobileMenu()">Book a Table</button>
+</div>
+
+<!-- ==================== CUSTOMER VIEW ==================== -->
+<main id="customer">
+
+  <!-- HERO SECTION with 3D Tilt & Coffee Steam -->
+  <section class="hero" id="home">
+    <div class="reveal">
+      <div class="hero-status-pill">
+        <span class="status-dot"></span>
+        <span id="openStatus">Open today until 10:00 PM</span>
+      </div>
+      
+      <div class="eyebrow">Artisan roasters & cozy corners</div>
+      <h1>Slow down.<br><i>Sip something</i><br>unforgettable.</h1>
+      <p>Hand-roasted single origins, slow-risen flaky croissants, and a tranquil haven crafted for genuine conversations, quiet reading, or sweet afternoon daydreams.</p>
+      
+      <div class="hero-ctas">
+        <a class="primary-btn" href="#menu">
+          Explore Menu <span>↓</span>
+        </a>
+        <button class="outline-btn" onclick="openBooking()">
+          Reserve Your Table
+        </button>
+      </div>
+
+      <div class="mini-proof">
+        <span>★★★★★ <b>4.9/5</b> from 1,200+ patrons</span>
+        <span>☕ Freshly roasted beans</span>
+        <span>♡ Made with organic love</span>
+      </div>
+    </div>
+
+    <div class="hero-visual-wrapper reveal-scale">
+      <div class="hero-visual" id="heroCard">
+        <img class="hero-main" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=90" alt="Mocha House Cafe Interior">
+        <img class="hero-float" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85" alt="Fresh Cappuccino">
+        
+        <!-- Animated Steam -->
+        <div class="steam-container">
+          <div class="steam"></div>
+          <div class="steam"></div>
+          <div class="steam"></div>
+        </div>
+
+        <div class="floating-badge">
+          <span>✨</span>
+          <div>
+            <span style="font-size:0.75rem;color:var(--muted);display:block;">Today's Roast</span>
+            <b>Ethiopian Yirgacheffe</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE TASTE FINDER / MOOD RECOMMENDER -->
+  <section class="section" id="flavor-finder" style="padding-top:20px;padding-bottom:30px;">
+    <div class="flavor-finder reveal">
+      <div class="flavor-finder-header">
+        <div class="eyebrow" style="color:var(--gold-light);justify-content:center;">Interactive Experience</div>
+        <h3>What are you craving right now?</h3>
+        <p>Pick your current mood and let our virtual barista match your palate with the perfect cup.</p>
+      </div>
+
+      <div class="mood-selector">
+        <button class="mood-btn active" onclick="selectMood('energy', this)">⚡ Energy Boost</button>
+        <button class="mood-btn" onclick="selectMood('cozy', this)">☁️ Warm & Comforting</button>
+        <button class="mood-btn" onclick="selectMood('sweet', this)">🍫 Sweet Indulgence</button>
+        <button class="mood-btn" onclick="selectMood('refresh', this)">🧊 Refreshing & Iced</button>
+        <button class="mood-btn" onclick="selectMood('plant', this)">🌱 Plant-Based Glow</button>
+      </div>
+
+      <div class="recommendation-card" id="recCard">
+        <img class="recommendation-img" id="recImg" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=85" alt="Recommendation" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85';">
+        <div class="rec-content">
+          <span style="font-size:0.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;">Barista's Match</span>
+          <h4 id="recTitle">Double Shot Flat White</h4>
+          <p id="recDesc">Silky microfoam over intense ristretto. Bold, aromatic, and perfectly balanced.</p>
+        </div>
+        <button class="primary-btn" id="recBtn" onclick="addCart(3)" style="padding:10px 18px;font-size:0.84rem;">
+          + Bag (₹180)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL CATEGORIES STRIP -->
+  <section class="section">
+    <div class="section-title reveal">
+      <div>
+        <div class="eyebrow">Crafted with devotion</div>
+        <h2>Find your kind of lovely.</h2>
+        <p>Fresh bakes every dawn, ethically sourced beans, and thoughtfully curated snacks.</p>
+      </div>
+    </div>
+    
+    <div class="special-strip">
+      <div class="special-card reveal" onclick="setCategoryAndScroll('Coffee')">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=85" alt="Pour over and espresso">
+        <div class="special-content">
+          <span class="special-tag">Signature Brews</span>
+          <b>Master-Crafted Coffee</b>
+          <small>Explore 12 signature extractions →</small>
+        </div>
+      </div>
+
+      <div class="special-card reveal" onclick="setCategoryAndScroll('Dessert')">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=85" alt="Croissants and pastries">
+        <div class="special-content">
+          <span class="special-tag">Artisan Bakery</span>
+          <b>Fresh From The Oven</b>
+          <small>Flaky pastries & melt-in-mouth cakes →</small>
+        </div>
+      </div>
+
+      <div class="special-card reveal" onclick="setCategoryAndScroll('Food')">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&q=85" alt="Avocado toast and bowls">
+        <div class="special-content">
+          <span class="special-tag">Gourmet Kitchen</span>
+          <b>Feel-Good Plates</b>
+          <small>Organic brunch, sourdough & greens →</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION with Filters, Search, and Wishlist -->
+  <section class="menu-section" id="menu">
+    <div class="section">
+      <div class="section-title reveal">
+        <div>
+          <div class="eyebrow">Our Daily Offerings</div>
+          <h2>Made to make you smile.</h2>
+          <p>Hand-pulled espressos, slow brews, sourdough toasts, and delicate desserts.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="outline-btn" id="favFilterBtn" onclick="toggleWishlistOnly()" style="padding:8px 16px;font-size:0.82rem;">
+            ♥ Favorites (<span id="favCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Toolbar -->
+      <div class="menu-toolbar reveal">
+        <div class="filters-scroll" id="filters"></div>
+        
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="search" placeholder="Search coffee, avocado toast, brownie..." oninput="renderProducts()">
+        </div>
+
+        <select class="sort-select" id="sortSelect" onchange="renderProducts()">
+          <option value="featured">✨ Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products"></div>
+    </div>
+  </section>
+
+  <!-- STORY SECTION -->
+  <section class="section" id="story">
+    <div class="story-grid">
+      <div class="story-images reveal">
+        <img class="story-img-main" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=85" alt="Barista pulling espresso shot">
+        <img class="story-img-sub" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&q=85" alt="Warm cafe ambiance">
+      </div>
+
+      <div class="story-copy reveal">
+        <div class="eyebrow">A table for everyone</div>
+        <h2>Not just coffee.<br>A feeling of belonging.</h2>
+        <p>Mocha House was founded on a simple notion: in a fast-paced world, everyone deserves a quiet sanctuary. A sanctuary where coffee is roasted with patience, cinnamon rolls are glazed while still warm from the oven, and strangers turn into familiar regulars.</p>
+        <p>Every single bean is responsibly harvested from biodynamic farms in Coorg and Chikmagalur. We grind on demand and froth every pitcher of milk to silky velvet perfection.</p>
+        
+        <div class="features-grid">
+          <div class="feature-box">
+            <b>100%</b>
+            <span>Arabica Single Origin</span>
+          </div>
+          <div class="feature-box">
+            <b>Daily</b>
+            <span>Artisan Bakes</span>
+          </div>
+          <div class="feature-box">
+            <b>Zero</b>
+            <span>Preservatives</span>
+          </div>
+        </div>
+
+        <button class="primary-btn" onclick="openBooking()">
+          Come Spend A Moment With Us
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY WITH LIGHTBOX -->
+  <section class="section" id="gallery">
+    <div class="section-title reveal">
+      <div>
+        <div class="eyebrow">A peek inside our world</div>
+        <h2>Little moments, lovely memories.</h2>
+        <p>Click any photograph to view in high definition.</p>
+      </div>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1400&q=90', 'Warm morning sun through our corner windows')">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&q=85" alt="Cafe sunlit window">
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1400&q=90', 'Artisan swan latte art poured with love')">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=85" alt="Latte art">
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1400&q=90', 'Golden flaky croissants baked fresh every 6 AM')">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=85" alt="Fresh croissants">
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=1400&q=90', 'Rich slow brewed mocha with melted dark chocolate')">
+        <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=700&q=85" alt="Mocha coffee">
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=1400&q=90', 'Our quiet reading nook for thinkers and dreamers')">
+        <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=700&q=85" alt="Reading nook">
+        <div class="gallery-overlay">🔍</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="review-section">
+    <div class="section" style="padding:0;">
+      <div class="section-title reveal">
+        <div>
+          <div class="eyebrow">Community Love</div>
+          <h2>Kind words from lovely people.</h2>
+          <p>Over 1,200 smiles served every week.</p>
+        </div>
+        <button class="outline-btn" onclick="openReviewModal()">
+          ✍️ Share Your Experience
+        </button>
+      </div>
+
+      <div class="reviews-grid" id="reviewsContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT & DIRECTIONS -->
+  <section class="section" id="visit">
+    <div class="visit-grid">
+      <div class="visit-card reveal">
+        <div>
+          <div class="eyebrow" style="color:var(--gold-light);">Warm Welcome</div>
+          <h2>Your corner is waiting.</h2>
+          <p>Whether you need a quiet spot to sketch, high-speed WiFi for work, or laughter over steaming mugs, we've saved you a chair.</p>
+          
+          <div class="visit-lines">
+            <div class="visit-line">
+              <span class="visit-line-icon">📍</span>
+              <span>12 Rajpur Road, Dehradun, Uttarakhand 248001</span>
+            </div>
+            <div class="visit-line">
+              <span class="visit-line-icon">🕒</span>
+              <span>Monday – Sunday · 8:30 AM – 10:30 PM</span>
+            </div>
+            <div class="visit-line">
+              <span class="visit-line-icon">☎</span>
+              <span>+91 98765 43210 · hello@mochahouse.com</span>
+            </div>
+            <div class="visit-line">
+              <span class="visit-line-icon">⚡</span>
+              <span>High-speed fiber WiFi & power plugs at every booth</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+          <button class="primary-btn" style="background:var(--gold);color:#fff;" onclick="openBooking()">
+            Book a Table Now
+          </button>
+          <a class="outline-btn" style="color:#fff;border-color:rgba(255,255,255,0.4);" href="https://maps.google.com/?q=Rajpur+Road+Dehradun" target="_blank">
+            Directions on Google Maps ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="mapbox reveal">
+        <iframe loading="lazy" src="https://maps.google.com/maps?q=Rajpur%20Road%20Dehradun&t=&z=14&ie=UTF8&iwloc=&output=embed" title="Mocha House Location Map"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== OWNER STUDIO (DASHBOARD) ==================== -->
+<section class="owner-view" id="owner">
+  <div class="owner-top">
+    <div>
+      <div class="eyebrow">Mocha House · Business Operations Studio</div>
+      <h1>Welcome back, Master Roaster.</h1>
+      <p style="color:var(--muted);font-size:0.92rem;margin-top:4px;">Manage your live digital storefront, track orders and review reservation requests.</p>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="outline-btn" onclick="showCustomer()">← Back to Storefront</button>
+      <button class="primary-btn" onclick="resetToDemoData()">Reset Demo Data</button>
+    </div>
+  </div>
+
+  <div class="dashcards">
+    <div class="dashcard">
+      <small>Today's Orders</small>
+      <b id="ownerOrderCount">32</b>
+      <span style="color:var(--muted);font-size:0.78rem;">₹6,840 Estimated Revenue</span>
+    </div>
+    <div class="dashcard">
+      <small>Pending Reservations</small>
+      <b id="ownerBookings">8</b>
+      <span style="color:var(--muted);font-size:0.78rem;">6 Table bookings today</span>
+    </div>
+    <div class="dashcard">
+      <small>Active Menu Items</small>
+      <b id="ownerItems">8</b>
+      <span style="color:var(--muted);font-size:0.78rem;">Across 3 categories</span>
+    </div>
+    <div class="dashcard">
+      <small>Guest Satisfaction</small>
+      <b>4.92 ★</b>
+      <span style="color:var(--muted);font-size:0.78rem;">Based on 184 reviews</span>
+    </div>
+  </div>
+
+  <div class="dashgrid">
+    <div>
+      <!-- Menu Item Creator -->
+      <div class="dashpanel">
+        <h3>+ Add New Item to Menu</h3>
+        <form id="addForm" onsubmit="addProduct(event)" style="display:grid;gap:10px;">
+          <input class="search-input" id="pName" placeholder="Item Name (e.g. Honey Sea Salt Cortado)" required>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <input class="search-input" id="pPrice" type="number" placeholder="Price in ₹" required>
+            <select class="sort-select" id="pCat">
+              <option value="Coffee">Coffee</option>
+              <option value="Food">Food / Savory</option>
+              <option value="Dessert">Bakery & Dessert</option>
+            </select>
+          </div>
+          <input class="search-input" id="pDesc" placeholder="Description of flavors & ingredients">
+          <input class="search-input" id="pImg" placeholder="Image URL (leave blank for default coffee photo)">
+          <button class="primary-btn" style="width:100%;margin-top:4px;">Publish Item to Menu</button>
+        </form>
+
+        <h3 style="margin-top:28px;font-size:1.2rem;">Current Live Menu</h3>
+        <div id="ownerProductList"></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Reservations Panel -->
+      <div class="dashpanel">
+        <h3>Incoming Table Reservations</h3>
+        <div id="ownerReservationList"></div>
+      </div>
+
+      <!-- Live Order Feed -->
+      <div class="dashpanel">
+        <h3>Live Kitchen Order Feed</h3>
+        <div class="dashrow">
+          <div>
+            <b>#MH-304 · 2x Velvet Cappuccino, 1x Berry Cheesecake</b>
+            <div style="color:var(--muted);font-size:0.78rem;">Takeaway · 10 mins ago · Table 4</div>
+          </div>
+          <span style="background:var(--green-soft);color:var(--green);padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;">Preparing</span>
+        </div>
+        <div class="dashrow">
+          <div>
+            <b>#MH-303 · 1x Avocado Toast, 1x Iced Caramel Latte</b>
+            <div style="color:var(--muted);font-size:0.78rem;">Dine-In · 22 mins ago · Table 2</div>
+          </div>
+          <span style="background:var(--gold-soft);color:var(--gold);padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;">Served</span>
+        </div>
+        <div class="dashrow">
+          <div>
+            <b>#MH-302 · 1x Matcha Cloud, 1x Chocolate Brownie</b>
+            <div style="color:var(--muted);font-size:0.78rem;">Takeaway · 45 mins ago</div>
+          </div>
+          <span style="background:#f1eee6;color:#666;padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div>
+    <div class="logo" style="color:#fff;">
+      ☕ MOCHA<span>.</span>HOUSE
+    </div>
+    <p>A haven of unhurried mornings, fragrant roasts, and sweet artisan delicacies. Pull up a chair and let the world wait outside.</p>
+    <p style="font-size:0.78rem;color:#7e8f83;margin-top:20px;">© 2026 Mocha House Artisans LLP. All rights reserved.</p>
+  </div>
+
+  <div>
+    <h4>Quick Navigation</h4>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#flavor-finder">Taste Matcher</a></li>
+      <li><a href="#menu">Menu & Treats</a></li>
+      <li><a href="#story">Our Philosophy</a></li>
+      <li><a href="#gallery">Visual Gallery</a></li>
+      <li><a href="#visit">Location & Hours</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Find Us</h4>
+    <p>12 Rajpur Road, Dehradun<br>Uttarakhand 248001</p>
+    <p>Phone: +91 98765 43210<br>Daily 8:30 AM – 10:30 PM</p>
+  </div>
+
+  <div>
+    <h4>Join The Coffee Club</h4>
+    <p>Subscribe for free secret recipe drops, barista workshops, and monthly tasting flights.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault();notify('Welcome to the Mocha House Club! Check your inbox ☕');this.reset();">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Join</button>
+    </form>
+  </div>
+</footer>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="cart-backdrop" id="cartBackdrop" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cart">
+  <div class="cart-head">
+    <h3>Your Bag 🛍</h3>
+    <button class="close-btn" onclick="toggleCart()" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="cart-order-type">
+    <button class="order-type-btn active" id="btnDineIn" onclick="setOrderType('Dine-In')">🍽 Dine-In</button>
+    <button class="order-type-btn" id="btnTakeaway" onclick="setOrderType('Takeaway')">📦 Takeaway</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <!-- Promo Code Box -->
+  <div class="promo-box">
+    <input id="promoInput" placeholder="Promo code (try 'MOCHA10')">
+    <button onclick="applyPromo()">Apply</button>
+  </div>
+
+  <div class="cart-total-box">
+    <div class="cart-total-row">
+      <span>Subtotal</span>
+      <span id="subTotal">₹0</span>
+    </div>
+    <div class="cart-total-row" id="discountRow" style="display:none;color:var(--green);font-weight:700;">
+      <span>Discount (10%)</span>
+      <span id="discountVal">-₹0</span>
+    </div>
+    <div class="cart-total-row grand">
+      <span>Grand Total</span>
+      <strong id="cartTotal" style="color:var(--green);">₹0</strong>
+    </div>
+    
+    <button class="primary-btn" style="width:100%;padding:14px;" onclick="checkout()">
+      <span>Continue to Order on WhatsApp ↗</span>
+    </button>
+    <p style="font-size:0.75rem;color:var(--muted);text-align:center;margin-top:8px;">Instant WhatsApp dispatch to our barista counter.</p>
+  </div>
+</div>
+
+<!-- ==================== RESERVATION MODAL ==================== -->
+<div class="modal-bg" id="bookingModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow">Personal Hospitality</div>
+        <h3>Save Your Table.</h3>
+      </div>
+      <button class="close-btn" onclick="closeBooking()">✕</button>
+    </div>
+    
+    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:18px;">
+      Reserve your cozy corner in advance. We'll send you a confirmation message immediately!
+    </p>
+
+    <form onsubmit="submitBooking(event)">
+      <div class="field-group">
+        <label>Your Full Name</label>
+        <input id="bName" required placeholder="e.g. Aarav Sharma">
+      </div>
+      <div class="field-group">
+        <label>Contact Phone / WhatsApp</label>
+        <input id="bPhone" required type="tel" placeholder="+91 98765 00000">
+      </div>
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="field-group">
+          <label>Date</label>
+          <input id="bDate" required type="date">
+        </div>
+        <div class="field-group">
+          <label>Preferred Time</label>
+          <select id="bTime">
+            <option>09:30 AM</option>
+            <option>11:00 AM</option>
+            <option>01:00 PM</option>
+            <option>03:30 PM</option>
+            <option>05:00 PM</option>
+            <option selected>07:00 PM</option>
+            <option>08:30 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Seating Preference</label>
+        <div class="table-area-pills">
+          <div class="table-pill active" onclick="setSeating(this, 'Sunlit Window Corner')">🪟 Window Corner</div>
+          <div class="table-pill" onclick="setSeating(this, 'Garden Patio')">🌿 Garden Patio</div>
+          <div class="table-pill" onclick="setSeating(this, 'Quiet Reading Nook')">📚 Reading Nook</div>
+          <div class="table-pill" onclick="setSeating(this, 'Espresso Bar')">☕ Bar Counter</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Number of Guests</label>
+        <select id="bGuests">
+          <option>1 Person (Solo relaxation)</option>
+          <option selected>2 People (Cozy duo)</option>
+          <option>3 People</option>
+          <option>4 People</option>
+          <option>5 People</option>
+          <option>6+ People (Celebration)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Special Requests (Optional)</label>
+        <input id="bSpecial" placeholder="e.g. Anniversary cake, quiet plug point...">
+      </div>
+
+      <button class="primary-btn" style="width:100%;margin-top:10px;padding:14px;">
+        Confirm Table Request ✨
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== LEAVE A REVIEW MODAL ==================== -->
+<div class="modal-bg" id="reviewModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow">Your Voice Matters</div>
+        <h3>Leave a Note.</h3>
+      </div>
+      <button class="close-btn" onclick="closeReviewModal()">✕</button>
+    </div>
+    
+    <form onsubmit="submitReview(event)">
+      <div class="field-group">
+        <label>Your Name</label>
+        <input id="revName" required placeholder="e.g. Priya K.">
+      </div>
+      <div class="field-group">
+        <label>Rating</label>
+        <select id="revStars">
+          <option value="5">★★★★★ Exceptional (5/5)</option>
+          <option value="4">★★★★☆ Really Good (4/5)</option>
+          <option value="3">★★★☆☆ Average (3/5)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Your Review</label>
+        <textarea id="revComment" rows="3" required placeholder="Tell us what you loved about our brew or the space..."></textarea>
+      </div>
+      <button class="primary-btn" style="width:100%;margin-top:8px;">Submit Review</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== LIGHTBOX MODAL ==================== -->
+<div class="lightbox" id="lightboxModal" onclick="closeLightbox()">
+  <span class="lightbox-close">✕</span>
+  <img id="lightboxImg" src="" alt="Zoomed in view">
+</div>
+
+<!-- ==================== TOAST & BACK TO TOP ==================== -->
+<div class="toast" id="toast"></div>
+
+<button class="back-to-top" id="backToTopBtn" onclick="scrollToTop()" title="Back to top">
+  ↑
+</button>
+
+<!-- Mobile Bottom App Dock -->
+<div class="mobile-bottom-dock">
+  <a href="#home" class="dock-item active">
+    <span class="dock-item-icon">☕</span>
+    <span>Home</span>
+  </a>
+  <a href="#menu" class="dock-item">
+    <span class="dock-item-icon">📖</span>
+    <span>Menu</span>
+  </a>
+  <a onclick="openBooking()" class="dock-item">
+    <span class="dock-item-icon">🗓</span>
+    <span>Book</span>
+  </a>
+  <a onclick="toggleCart()" class="dock-item">
+    <span class="dock-item-icon">🛍</span>
+    <span>Bag (<span id="dockBagCount">0</span>)</span>
+  </a>
+</div>
+
+<!-- ==================== JAVASCRIPT LOGIC ==================== -->
+<script>
+// Seed Data with rich items
+const defaultProducts = [
+  { id: 1, name: "Velvet Cappuccino", price: 190, cat: "Coffee", desc: "Signature double espresso with velvety microfoam and dusted Belgian cocoa.", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85", tag: "Bestseller", rating: 4.9 },
+  { id: 2, name: "Iced Caramel Macchiato", price: 220, cat: "Coffee", desc: "Chilled organic milk, buttery house caramel drizzle, slow-poured espresso over ice.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=85", tag: "Popular", rating: 4.8 },
+  { id: 3, name: "Classic Flat White", price: 180, cat: "Coffee", desc: "Smooth double ristretto layered beneath silky micro-textured whole milk.", img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=85", tag: "Staff Pick", rating: 4.9 },
+  { id: 4, name: "Matcha Cloud Latte", price: 240, cat: "Coffee", desc: "Ceremonial Uji matcha whisked with warm oat milk and crowned with vanilla cold foam.", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700&q=85", tag: "Organic", rating: 4.7 },
+  { id: 5, name: "Artisan Avocado Toast", price: 290, cat: "Food", desc: "Slow-fermented sourdough, fresh smashed Hass avocado, feta, chilli flakes, microgreens.", img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=700&q=85", tag: "Fresh", rating: 4.9 },
+  { id: 6, name: "Truffle Mushroom Melt", price: 270, cat: "Food", desc: "Sautéed wild mushrooms, aged cheddar, truffle oil on toasted rustic sourdough.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700&q=85", tag: "Chef's Special", rating: 4.8 },
+  { id: 7, name: "Warm Fudgy Brownie", price: 170, cat: "Dessert", desc: "Belgian 70% dark chocolate brownie with a molten fudge core, served warm.", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=85", tag: "Comfort", rating: 5.0 },
+  { id: 8, name: "Wild Berry Cheesecake", price: 250, cat: "Dessert", desc: "Velvety New York style baked cheesecake layered with simmered berry compote.", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700&q=85", tag: "Must Try", rating: 4.9 }
+];
+
+const defaultReviews = [
+  { name: "Aanya S.", role: "Architect & Regular", stars: 5, comment: "“The Velvet Cappuccino paired with their sourdough toast is my Saturday sanctuary ritual. The acoustics and warm light make it Dehradun's finest cafe.”" },
+  { name: "Rohan V.", role: "Coffee Connoisseur", stars: 5, comment: "“They take their single origins seriously. The flat white has a glorious microfoam texture and the baristas are genuinely passionate.”" },
+  { name: "Meera K.", role: "Author & Nomad", stars: 5, comment: "“Blissful ambiance, reliable fiber WiFi, and warm smiles. The brownie alone is worth an hour's drive!”" }
+];
+
+// State Variables - bump to v4 to guarantee fresh clean cache
+let products = JSON.parse(localStorage.getItem("mh_products_v4") || "null") || defaultProducts;
+
+// Ensure Velvet Cappuccino always has a verified working cappuccino image
+products = products.map(p => {
+  if (p.name === "Velvet Cappuccino" || p.id === 1) {
+    return { ...p, img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85" };
+  }
+  return p;
+});
+localStorage.setItem("mh_products_v4", JSON.stringify(products));
+
+let reviews = JSON.parse(localStorage.getItem("mh_reviews_v2") || "null") || defaultReviews;
+let reservations = JSON.parse(localStorage.getItem("mh_reservations_v2") || "[]");
+let cart = JSON.parse(localStorage.getItem("mh_cart_v2") || "{}");
+let likes = new Set(JSON.parse(localStorage.getItem("mh_likes_v2") || "[]"));
+
+let activeCategory = "All";
+let showFavoritesOnly = false;
+let appliedDiscount = 0;
+let currentOrderType = "Dine-In";
+let selectedSeating = "Sunlit Window Corner";
+let isAmbientPlaying = false;
+let audioCtx = null;
+let ambientNodes = [];
+
+// ==================== STORAGE & PERSISTENCE ====================
+function persistProducts() {
+  localStorage.setItem("mh_products_v4", JSON.stringify(products));
+}
+function persistCart() {
+  localStorage.setItem("mh_cart_v2", JSON.stringify(cart));
+}
+function persistLikes() {
+  localStorage.setItem("mh_likes_v2", JSON.stringify(Array.from(likes)));
+}
+function persistReservations() {
+  localStorage.setItem("mh_reservations_v2", JSON.stringify(reservations));
+}
+function persistReviews() {
+  localStorage.setItem("mh_reviews_v2", JSON.stringify(reviews));
+}
+
+// ==================== TASTE FINDER / MOOD SELECTOR ====================
+const moodMap = {
+  energy: {
+    title: "Double Ristretto Flat White",
+    desc: "Intense, punchy and velvety. Two concentrated shots to supercharge your momentum.",
+    price: 180,
+    id: 3,
+    img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=85"
+  },
+  cozy: {
+    title: "Velvet Cappuccino with Cocoa Dust",
+    desc: "A warm comforting hug in a cup. Silky milk with deep bittersweet chocolate notes.",
+    price: 190,
+    id: 1,
+    img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85"
+  },
+  sweet: {
+    title: "Iced Caramel Macchiato & Brownie",
+    desc: "Rich buttery caramel swirls layered with cold brew and served with our fudgy brownie.",
+    price: 220,
+    id: 2,
+    img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=85"
+  },
+  refresh: {
+    title: "Cold Brew Sparkling Tonic",
+    desc: "Slow steeped for 18 hours, poured over ice with elderflower tonic and orange twist.",
+    price: 210,
+    id: 2,
+    img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=700&q=85"
+  },
+  plant: {
+    title: "Matcha Cloud Oat Latte",
+    desc: "First harvest stone-ground Japanese matcha whipped with creamy steamed oat milk.",
+    price: 240,
+    id: 4,
+    img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700&q=85"
+  }
+};
+
+function selectMood(key, btn) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const m = moodMap[key];
+  const card = document.getElementById("recCard");
+  
+  // Quick re-animation
+  card.style.animation = 'none';
+  card.offsetHeight; // trigger reflow
+  card.style.animation = 'slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+  
+  document.getElementById("recTitle").textContent = m.title;
+  document.getElementById("recDesc").textContent = m.desc;
+  document.getElementById("recImg").src = m.img;
+  
+  const recBtn = document.getElementById("recBtn");
+  recBtn.textContent = `+ Bag (₹${m.price})`;
+  recBtn.onclick = function() { addCart(m.id); };
+}
+
+// ==================== RENDERING PRODUCTS & FILTERS ====================
+function renderFilters() {
+  const categories = ["All", ...new Set(products.map(p => p.cat))];
+  const container = document.getElementById("filters");
+  
+  const icons = { "All": "✨", "Coffee": "☕", "Food": "🥪", "Dessert": "🍰" };
+  
+  container.innerHTML = categories.map(cat => `
+    <button class="filter-btn ${activeCategory === cat && !showFavoritesOnly ? 'active' : ''}" 
+            onclick="setCategory('${cat}')">
+      <span>${icons[cat] || '🏷'}</span> ${cat}
+    </button>
+  `).join("");
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  showFavoritesOnly = false;
+  document.getElementById("favFilterBtn").classList.remove("active");
+  renderFilters();
+  renderProducts();
+}
+
+function setCategoryAndScroll(cat) {
+  setCategory(cat);
+  const menuElem = document.getElementById("menu");
+  menuElem.scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleWishlistOnly() {
+  showFavoritesOnly = !showFavoritesOnly;
+  const favBtn = document.getElementById("favFilterBtn");
+  if (showFavoritesOnly) {
+    favBtn.classList.add("active");
+    favBtn.style.background = "var(--rose-soft)";
+    favBtn.style.color = "var(--rose)";
+    favBtn.style.borderColor = "var(--rose)";
+  } else {
+    favBtn.classList.remove("active");
+    favBtn.style.background = "";
+    favBtn.style.color = "";
+    favBtn.style.borderColor = "";
+  }
+  renderFilters();
+  renderProducts();
+}
+
+function renderProducts() {
+  renderFilters();
+  
+  const query = (document.getElementById("search").value || "").toLowerCase().trim();
+  const sort = document.getElementById("sortSelect").value;
+  
+  let list = products.filter(p => {
+    const matchCat = (activeCategory === "All" || p.cat === activeCategory);
+    const matchSearch = (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(query);
+    const matchWish = !showFavoritesOnly || likes.has(p.id);
+    return matchCat && matchSearch && matchWish;
+  });
+
+  // Sorting
+  if (sort === "price-low") list.sort((a, b) => a.price - b.price);
+  else if (sort === "price-high") list.sort((a, b) => b.price - a.price);
+  else if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+
+  const container = document.getElementById("products");
+  document.getElementById("favCount").textContent = likes.size;
+  
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--surface);border-radius:var(--radius-md);border:1px dashed var(--line);">
+        <p style="font-size:2.5rem;margin-bottom:8px;">☕</p>
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.4rem;">No matching treats found</h4>
+        <p style="color:var(--muted);font-size:0.88rem;margin-top:6px;">Try adjusting your search terms or clearing your filter.</p>
+        <button class="primary-btn" onclick="resetFilters()" style="margin-top:16px;">View Full Menu</button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = list.map(p => {
+    const isLiked = likes.has(p.id);
+    return `
+      <article class="product-card reveal">
+        <div class="product-photo-wrap">
+          <img src="${p.img || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85'}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=85';">
+          <span class="badge-tag">${p.tag || p.cat}</span>
+          <button class="wishlist-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike(${p.id}, event)" aria-label="Save to favorites">
+            ${isLiked ? '♥' : '♡'}
+          </button>
+        </div>
+        <div class="product-info">
+          <div class="product-header-line">
+            <h3 class="product-title">${p.name}</h3>
+            <span class="product-price">₹${p.price}</span>
+          </div>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-footer">
+            <div class="rating-pill">
+              ★ ${p.rating || 4.9} <span>(90+)</span>
+            </div>
+            <button class="add-btn" onclick="addCartAnimated(${p.id}, this)">
+              <span>+ Add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  document.getElementById("ownerItems").textContent = products.length;
+  renderOwnerProducts();
+  initIntersectionObserver();
+}
+
+function resetFilters() {
+  document.getElementById("search").value = "";
+  activeCategory = "All";
+  showFavoritesOnly = false;
+  renderProducts();
+}
+
+// ==================== LIKES & WISHLIST ====================
+function toggleLike(id, event) {
+  event.stopPropagation();
+  if (likes.has(id)) {
+    likes.delete(id);
+    notify("Removed from favorites");
+  } else {
+    likes.add(id);
+    notify("Saved to your favorites ♥");
+  }
+  persistLikes();
+  renderProducts();
+}
+
+// ==================== CART & ORDER MANAGEMENT ====================
+function addCartAnimated(id, buttonEl) {
+  // Trigger flying particle micro-animation
+  if (buttonEl) {
+    const rect = buttonEl.getBoundingClientRect();
+    const bean = document.createElement("div");
+    bean.className = "fly-bean";
+    bean.innerHTML = "☕";
+    bean.style.left = `${rect.left + rect.width / 2}px`;
+    bean.style.top = `${rect.top}px`;
+    document.body.appendChild(bean);
+
+    const cartIcon = document.querySelector(".iconbtn");
+    const cartRect = cartIcon.getBoundingClientRect();
+
+    setTimeout(() => {
+      bean.style.left = `${cartRect.left + 20}px`;
+      bean.style.top = `${cartRect.top + 10}px`;
+      bean.style.transform = "scale(0.3) rotate(360deg)";
+      bean.style.opacity = "0.2";
+    }, 20);
+
+    setTimeout(() => {
+      bean.remove();
+      const badge = document.getElementById("cartCount");
+      badge.classList.add("bump");
+      setTimeout(() => badge.classList.remove("bump"), 300);
+    }, 720);
+  }
+
+  addCart(id);
+}
+
+function addCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  persistCart();
+  renderCart();
+  notify("Added to your bag ♡");
+}
+
+function changeQty(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) {
+    delete cart[id];
+  }
+  persistCart();
+  renderCart();
+}
+
+function setOrderType(type) {
+  currentOrderType = type;
+  document.getElementById("btnDineIn").classList.toggle("active", type === 'Dine-In');
+  document.getElementById("btnTakeaway").classList.toggle("active", type === 'Takeaway');
+}
+
+function applyPromo() {
+  const code = (document.getElementById("promoInput").value || "").trim().toUpperCase();
+  if (code === "MOCHA10" || code === "FIRSTCUP") {
+    appliedDiscount = 0.10;
+    notify("Promo code applied! 10% discount added 🎉");
+  } else if (code === "") {
+    appliedDiscount = 0;
+  } else {
+    notify("Invalid promo code. Try 'MOCHA10' ☕");
+    appliedDiscount = 0;
+  }
+  renderCart();
+}
+
+function renderCart() {
+  const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
+  let subtotal = 0;
+  
+  document.getElementById("cartCount").textContent = totalCount;
+  document.getElementById("dockBagCount").textContent = totalCount;
+  
+  const container = document.getElementById("cartItems");
+  const entries = Object.entries(cart);
+  
+  if (entries.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:50px 10px;color:var(--muted);">
+        <p style="font-size:3rem;margin-bottom:12px;">🛍</p>
+        <p style="font-weight:700;font-size:1.1rem;color:var(--ink);">Your bag is currently empty</p>
+        <p style="font-size:0.84rem;margin-top:6px;">Add something fresh and delicious from the menu!</p>
+      </div>
+    `;
+    document.getElementById("subTotal").textContent = "₹0";
+    document.getElementById("cartTotal").textContent = "₹0";
+    document.getElementById("discountRow").style.display = "none";
+    return;
+  }
+
+  container.innerHTML = entries.map(([id, qty]) => {
+    const p = products.find(x => x.id == id);
+    if (!p) return "";
+    const itemTotal = p.price * qty;
+    subtotal += itemTotal;
+    
+    return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <b>${p.name}</b>
+          <small>₹${p.price} each</small>
+          <div class="qty-control">
+            <button onclick="changeQty(${id}, -1)">−</button>
+            <span style="font-weight:700;font-size:0.88rem;">${qty}</span>
+            <button onclick="changeQty(${id}, 1)">+</button>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <b style="color:var(--green);font-size:1rem;">₹${itemTotal}</b>
+          <button style="display:block;font-size:0.75rem;color:var(--rose);margin-top:6px;cursor:pointer;" onclick="changeQty(${id}, -999)">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("subTotal").textContent = `₹${subtotal}`;
+  
+  const discountAmount = Math.round(subtotal * appliedDiscount);
+  if (discountAmount > 0) {
+    document.getElementById("discountRow").style.display = "flex";
+    document.getElementById("discountVal").textContent = `-₹${discountAmount}`;
+  } else {
+    document.getElementById("discountRow").style.display = "none";
+  }
+
+  const grandTotal = Math.max(0, subtotal - discountAmount);
+  document.getElementById("cartTotal").textContent = `₹${grandTotal}`;
+}
+
+function toggleCart() {
+  const cartPanel = document.getElementById("cart");
+  const backdrop = document.getElementById("cartBackdrop");
+  const isOpen = cartPanel.classList.contains("open");
+  
+  if (isOpen) {
+    cartPanel.classList.remove("open");
+    backdrop.classList.remove("open");
+  } else {
+    cartPanel.classList.add("open");
+    backdrop.classList.add("open");
+  }
+}
+
+function checkout() {
+  const entries = Object.entries(cart);
+  if (!entries.length) {
+    notify("Add a treat to your bag first!");
+    return;
+  }
+  
+  let grandTotal = 0;
+  const itemsText = entries.map(([id, qty]) => {
+    const p = products.find(x => x.id == id);
+    if (!p) return "";
+    grandTotal += p.price * qty;
+    return `• ${p.name} (x${qty}) - ₹${p.price * qty}`;
+  }).join("%0A");
+
+  if (appliedDiscount > 0) {
+    const disc = Math.round(grandTotal * appliedDiscount);
+    grandTotal -= disc;
+  }
+
+  const message = `Hello Mocha House! 👋%0AI'd like to place an order:%0A----------------------%0AOrder Type: ${currentOrderType}%0A${itemsText}%0A----------------------%0ATotal Amount: ₹${grandTotal}%0APlease confirm prep time!`;
+  
+  window.open(`https://wa.me/919876543210?text=${message}`, "_blank");
+}
+
+function quickAddSpecial() {
+  addCart(1);
+  toggleCart();
+}
+
+// ==================== TABLE RESERVATIONS ====================
+function openBooking() {
+  document.getElementById("bookingModal").classList.add("open");
+  const dateInput = document.getElementById("bDate");
+  const today = new Date().toISOString().slice(0, 10);
+  dateInput.min = today;
+  if (!dateInput.value) dateInput.value = today;
+}
+
+function closeBooking() {
+  document.getElementById("bookingModal").classList.remove("open");
+}
+
+function setSeating(element, name) {
+  document.querySelectorAll(".table-pill").forEach(el => el.classList.remove("active"));
+  element.classList.add("active");
+  selectedSeating = name;
+}
+
+function submitBooking(event) {
+  event.preventDefault();
+  const res = {
+    id: "MH-T" + Math.floor(1000 + Math.random() * 9000),
+    name: document.getElementById("bName").value,
+    phone: document.getElementById("bPhone").value,
+    date: document.getElementById("bDate").value,
+    time: document.getElementById("bTime").value,
+    guests: document.getElementById("bGuests").value,
+    seating: selectedSeating,
+    special: document.getElementById("bSpecial").value,
+    status: "Confirmed",
+    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  };
+
+  reservations.unshift(res);
+  persistReservations();
+  
+  closeBooking();
+  event.target.reset();
+  renderReservations();
+  
+  notify(`Table reserved! Your booking code is ${res.id} 🎉`);
+}
+
+// ==================== REVIEWS LOGIC ====================
+function renderReviews() {
+  const container = document.getElementById("reviewsContainer");
+  container.innerHTML = reviews.map(r => `
+    <div class="review-card reveal">
+      <div>
+        <div class="review-stars">${'★'.repeat(r.stars)}</div>
+        <p class="review-text">${r.comment}</p>
+      </div>
+      <div class="review-author">
+        <div class="author-avatar">${r.name.charAt(0)}</div>
+        <div class="author-info">
+          <b>${r.name}</b>
+          <small>${r.role || 'Verified Guest'}</small>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openReviewModal() {
+  document.getElementById("reviewModal").classList.add("open");
+}
+function closeReviewModal() {
+  document.getElementById("reviewModal").classList.remove("open");
+}
+function submitReview(event) {
+  event.preventDefault();
+  const name = document.getElementById("revName").value;
+  const stars = parseInt(document.getElementById("revStars").value, 10);
+  const comment = `“${document.getElementById("revComment").value.trim()}”`;
+  
+  reviews.unshift({ name, role: "Local Guest", stars, comment });
+  persistReviews();
+  
+  closeReviewModal();
+  event.target.reset();
+  renderReviews();
+  notify("Thank you for sharing your love! 🌟");
+}
+
+// ==================== LIGHTBOX LOGIC ====================
+function openLightbox(url, caption) {
+  const modal = document.getElementById("lightboxModal");
+  const img = document.getElementById("lightboxImg");
+  img.src = url;
+  modal.classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("lightboxModal").classList.remove("open");
+}
+
+// ==================== CAFE AMBIENCE AUDIO SYNTHESIS ====================
+// Web Audio API ambient sound generator: soft white noise rain + warm coffee murmur
+function toggleAmbience() {
+  const btn = document.getElementById("ambientToggle");
+  if (!isAmbientPlaying) {
+    startAmbience();
+    btn.classList.add("active");
+    btn.innerHTML = "🔊";
+    notify("Cafe sounds activated: Soft rain & espresso hum 🌧☕");
+  } else {
+    stopAmbience();
+    btn.classList.remove("active");
+    btn.innerHTML = "☕";
+    notify("Ambient audio paused");
+  }
+}
+
+function startAmbience() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+    
+    // Create Pink/Rain Noise
+    const bufferSize = audioCtx.sampleRate * 2;
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      b3 = 0.86650 * b3 + white * 0.3104856;
+      b4 = 0.55000 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.0168980;
+      output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+      b6 = white * 0.115926;
+    }
+
+    const whiteNoise = audioCtx.createBufferSource();
+    whiteNoise.buffer = noiseBuffer;
+    whiteNoise.loop = true;
+
+    // Filter to make it sound like gentle rain/steam
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+
+    // Warm Low Drone for cozy room ambiance
+    const osc = audioCtx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+    const oscGain = audioCtx.createGain();
+    oscGain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+    osc.connect(oscGain);
+    oscGain.connect(audioCtx.destination);
+    osc.start();
+
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.setValueAtTime(0.25, audioCtx.currentTime);
+
+    whiteNoise.connect(filter);
+    filter.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    whiteNoise.start();
+    ambientNodes = [whiteNoise, osc];
+    isAmbientPlaying = true;
+  } catch (err) {
+    console.error("Audio error:", err);
+  }
+}
+
+function stopAmbience() {
+  ambientNodes.forEach(node => {
+    try { node.stop(); } catch(e){}
+  });
+  if (audioCtx) {
+    audioCtx.close();
+  }
+  isAmbientPlaying = false;
+}
+
+// ==================== THEME TOGGLE (DARK / LIGHT) ====================
+function toggleTheme() {
+  const current = document.body.getAttribute("data-theme");
+  const newTheme = current === "dark" ? "light" : "dark";
+  document.body.setAttribute("data-theme", newTheme);
+  localStorage.setItem("mh_theme", newTheme);
+  
+  const btn = document.getElementById("themeToggle");
+  btn.textContent = newTheme === "dark" ? "☀️" : "🌙";
+  notify(`Switched to ${newTheme === 'dark' ? 'Espresso Night' : 'Daylight Cafe'} mode`);
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("mh_theme") || "light";
+  document.body.setAttribute("data-theme", saved);
+  document.getElementById("themeToggle").textContent = saved === "dark" ? "☀️" : "🌙";
+}
+
+// ==================== MOBILE MENU ====================
+function toggleMobileMenu() {
+  const toggle = document.getElementById("mobileToggle");
+  const drawer = document.getElementById("mobileDrawer");
+  toggle.classList.toggle("active");
+  drawer.classList.toggle("open");
+}
+
+// ==================== OWNER STUDIO DASHBOARD ====================
+function showOwner() {
+  document.getElementById("customer").style.display = "none";
+  document.querySelector(".footer").style.display = "none";
+  document.getElementById("owner").style.display = "block";
+  renderReservations();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showCustomer() {
+  document.getElementById("customer").style.display = "block";
+  document.querySelector(".footer").style.display = "grid";
+  document.getElementById("owner").style.display = "none";
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function addProduct(e) {
+  e.preventDefault();
+  const name = document.getElementById("pName").value.trim();
+  const price = +document.getElementById("pPrice").value;
+  const cat = document.getElementById("pCat").value;
+  const desc = document.getElementById("pDesc").value.trim();
+  const img = document.getElementById("pImg").value.trim();
+
+  const newProd = {
+    id: Date.now(),
+    name,
+    price,
+    cat,
+    desc: desc || "Crafted fresh with our signature standards.",
+    img: img || "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80",
+    tag: "New",
+    rating: 5.0
+  };
+
+  products.unshift(newProd);
+  persistProducts();
+  e.target.reset();
+  renderProducts();
+  notify(`Added '${name}' to the live menu!`);
+}
+
+function removeProduct(id) {
+  products = products.filter(p => p.id !== id);
+  persistProducts();
+  renderProducts();
+  notify("Menu item removed");
+}
+
+function renderOwnerProducts() {
+  const listEl = document.getElementById("ownerProductList");
+  if (!listEl) return;
+  listEl.innerHTML = products.map(p => `
+    <div class="dashrow">
+      <div>
+        <b>${p.name}</b>
+        <span style="color:var(--muted);display:block;font-size:0.75rem;">${p.cat} · ₹${p.price}</span>
+      </div>
+      <button class="outline-btn" style="padding:6px 12px;font-size:0.75rem;" onclick="removeProduct(${p.id})">
+        Remove
+      </button>
+    </div>
+  `).join("");
+}
+
+function renderReservations() {
+  const listEl = document.getElementById("ownerReservationList");
+  document.getElementById("ownerBookings").textContent = reservations.length;
+  if (!listEl) return;
+  
+  if (reservations.length === 0) {
+    listEl.innerHTML = `<p style="color:var(--muted);font-size:0.85rem;padding:12px 0;">No pending reservation requests.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = reservations.map((r, idx) => `
+    <div class="dashrow">
+      <div>
+        <b>${r.name} · ${r.guests}</b>
+        <span style="color:var(--muted);display:block;font-size:0.75rem;">
+          📅 ${r.date} @ ${r.time} · 📍 ${r.seating || 'Standard'} · 📞 ${r.phone}
+        </span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <span style="background:var(--green-soft);color:var(--green);padding:4px 8px;border-radius:20px;font-size:0.72rem;font-weight:700;">
+          ${r.status || 'Confirmed'}
+        </span>
+        <button style="color:var(--rose);font-size:0.8rem;" onclick="cancelBooking(${idx})">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function cancelBooking(idx) {
+  reservations.splice(idx, 1);
+  persistReservations();
+  renderReservations();
+  notify("Reservation updated");
+}
+
+function resetToDemoData() {
+  if (confirm("Reset menu and reservations back to default showcase values?")) {
+    products = defaultProducts;
+    reservations = [];
+    persistProducts();
+    persistReservations();
+    renderProducts();
+    renderReservations();
+    notify("Showcase demo data restored!");
+  }
+}
+
+// ==================== TOAST NOTIFICATION ====================
+let toastTimer = null;
+function notify(text) {
+  const t = document.getElementById("toast");
+  t.textContent = text;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.classList.remove("show");
+  }, 2800);
+}
+
+// ==================== 3D TILT EFFECT ON HERO CARD ====================
+function initHeroTilt() {
+  const card = document.getElementById("heroCard");
+  if (!card) return;
+  
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateX = ((y - centerY) / centerY) * -8;
+    const rotateY = ((x - centerX) / centerX) * 8;
+    
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+  });
+}
+
+// ==================== SCROLL OBSERVER & PROGRESS BAR ====================
+function initScrollEffects() {
+  window.addEventListener("scroll", () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    
+    // Top Progress Bar
+    document.getElementById("progressBar").style.width = scrolled + "%";
+    
+    // Sticky Nav Shadow
+    const nav = document.getElementById("mainNav");
+    if (winScroll > 40) {
+      nav.classList.add("scrolled");
+    } else {
+      nav.classList.remove("scrolled");
+    }
+
+    // Back to top button
+    const btt = document.getElementById("backToTopBtn");
+    if (winScroll > 400) {
+      btt.classList.add("visible");
+    } else {
+      btt.classList.remove("visible");
+    }
+  });
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Intersection Observer for Smooth Reveal Animations
+function initIntersectionObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".reveal, .reveal-scale").forEach(el => observer.observe(el));
+}
+
+// ==================== INITIALIZATION ====================
+window.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  renderProducts();
+  renderCart();
+  renderReviews();
+  renderReservations();
+  initHeroTilt();
+  initScrollEffects();
+  initIntersectionObserver();
+});
+</script>
+</body>
+</html>
